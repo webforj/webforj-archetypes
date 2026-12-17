@@ -6,7 +6,7 @@ This repository hosts several application starters to scaffold webforJ applicati
 
 ## Using the Available Archetypes
 
-Navigate to the folder where you want to create your new project, then run the following command. Replace `${webforj-archetype-X}` with the [desired archetype](#available-archetypes) name, `${webforj.version}` with the version you want to use, and `${flavor}` with your preferred [flavor](#flavor-options).
+Navigate to the folder where you want to create your new project, then run the following command. Replace `${webforj-archetype-X}` with the [desired archetype](#available-archetypes) name, `${webforj.version}` with the version you want to use, `${flavor}` with your preferred [flavor](#flavor-options), and `${language}` with the [language](#language-options) of the generated sources.
 
 > **Note:** If you don't know which version to use, replace `${webforj.version}` with `LATEST`.
 
@@ -18,7 +18,8 @@ mvn -B archetype:generate \
 -DgroupId=org.example \
 -DartifactId=my-webapp \
 -Dversion=1.0-SNAPSHOT \
--Dflavor=${flavor}
+-Dflavor=${flavor} \
+-Dlanguage=${language}
 ```
 
 ## Flavor Options
@@ -30,6 +31,19 @@ The `flavor` parameter allows you to choose between different webforJ project co
 | **webforj** | Creates a standard webforJ application without Spring framework dependencies, suitable for traditional webforJ deployments. |
 | **webforj-spring** | Creates a Spring Boot-based webforJ application with Spring framework integration, dependency injection, and web server capabilities. |
 | **webforj-bbj** | Creates a standard webforJ application that runs in BBjServices through BBjShip, the webforJ BBj plugin. `mvn` starts a development run on the local BBj and `mvn install` deploys the application. |
+
+## Language Options
+
+The `language` parameter selects the language of the generated sources. It is optional and every language supports all flavors. The generated project builds with Maven and has the same views, styles, and tests in each language.
+
+| Language | Description |
+|----------|-------------|
+| **java** | Generates Java sources. This is the default. |
+| **kotlin** | Generates Kotlin sources that use the [webforJ Kotlin DSL](https://docs.webforj.com/docs/integrations/kotlin-dsl/overview). |
+
+Kotlin projects need Java 21 or newer, the same as Java projects, and no separate Kotlin installation.
+
+> **Note:** Kotlin reserves words such as `in`, `is`, and `object`. Pass a `-Dpackage` without them, since a package such as `in.example.app` doesn't compile in Kotlin.
 
 ## Available Archetypes
 

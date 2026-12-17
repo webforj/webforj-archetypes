@@ -29,6 +29,10 @@
     <maven.compiler.target>21</maven.compiler.target>
 
     <webforj.version>${webforj.version}</webforj.version>
+#if( ${language} == "kotlin" )
+    <!-- Kotlin 2.4 compiles for Java 26 at most. Raise it before targeting a newer Java version. -->
+    <kotlin.version>2.4.21</kotlin.version>
+#end
 #if( ${flavor} == "webforj-spring" )
     <!-- Applies only to Maven runs. Packaged JARs select profiles at startup. -->
     <spring-boot.run.profiles>dev</spring-boot.run.profiles>
@@ -99,6 +103,27 @@
   </dependencyManagement>
 
   <dependencies>
+#if( ${language} == "kotlin" )
+    <dependency>
+      <groupId>com.webforj</groupId>
+      <artifactId>webforj-kotlin</artifactId>
+    </dependency>
+
+    <dependency>
+      <groupId>org.jetbrains.kotlin</groupId>
+      <artifactId>kotlin-stdlib</artifactId>
+      <version>\${kotlin.version}</version>
+    </dependency>
+#if( ${flavor} == "webforj-spring" )
+
+    <dependency>
+      <groupId>org.jetbrains.kotlin</groupId>
+      <artifactId>kotlin-reflect</artifactId>
+      <version>\${kotlin.version}</version>
+    </dependency>
+#end
+
+#end
 #if( ${flavor} == "webforj-spring" )
     <dependency>
       <groupId>com.webforj</groupId>
@@ -185,7 +210,55 @@
 #else
     <defaultGoal>compile webforj:watch jetty:run</defaultGoal>
 #end
+#if( ${language} == "kotlin" )
+    <sourceDirectory>src/main/kotlin</sourceDirectory>
+    <testSourceDirectory>src/test/kotlin</testSourceDirectory>
+#end
     <plugins>
+#if( ${language} == "kotlin" )
+      <plugin>
+        <groupId>org.jetbrains.kotlin</groupId>
+        <artifactId>kotlin-maven-plugin</artifactId>
+        <version>\${kotlin.version}</version>
+        <configuration>
+          <jvmTarget>\${maven.compiler.target}</jvmTarget>
+#if( ${flavor} == "webforj-spring" )
+          <!-- Opens the classes Spring has to extend, Kotlin classes are final by default -->
+          <compilerPlugins>
+            <plugin>spring</plugin>
+          </compilerPlugins>
+#end
+        </configuration>
+        <executions>
+          <execution>
+            <id>compile</id>
+            <phase>compile</phase>
+            <goals>
+              <goal>compile</goal>
+            </goals>
+          </execution>
+          <execution>
+            <id>test-compile</id>
+            <phase>test-compile</phase>
+            <goals>
+              <goal>test-compile</goal>
+            </goals>
+          </execution>
+        </executions>
+#if( ${flavor} == "webforj-spring" )
+        <dependencies>
+          <dependency>
+            <groupId>org.jetbrains.kotlin</groupId>
+            <artifactId>kotlin-maven-allopen</artifactId>
+            <version>\${kotlin.version}</version>
+          </dependency>
+        </dependencies>
+#end
+      </plugin>
+#if( ${flavor} == "webforj-spring" )
+
+#end
+#end
 #if( ${flavor} == "webforj-spring" )
       <plugin>
         <groupId>org.springframework.boot</groupId>

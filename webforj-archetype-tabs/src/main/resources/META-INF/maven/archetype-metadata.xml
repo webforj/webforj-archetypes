@@ -11,6 +11,10 @@
     <requiredProperty key="flavor">
       <defaultValue>webforj</defaultValue>
     </requiredProperty>
+    <requiredProperty key="language">
+      <defaultValue>java</defaultValue>
+      <validationRegex>java|kotlin</validationRegex>
+    </requiredProperty>
   </requiredProperties>
   <fileSets>
     <fileSet encoding="UTF-8">
@@ -19,12 +23,12 @@
         <include>.editorconfig</include>
         <include>.gitignore</include>
         <include>.mcp.json</include>
-        <include>AGENTS.md</include>
       </includes>
     </fileSet>
     <fileSet filtered="true" encoding="UTF-8">
       <directory></directory>
       <includes>
+        <include>AGENTS.md</include>
         <include>README.md</include>
       </includes>
     </fileSet>
@@ -52,16 +56,28 @@
         <include>**/*.json</include>
       </includes>
     </fileSet>
-    <fileSet filtered="true" packaged="true" encoding="UTF-8">
+    <fileSet filtered="true" packaged="true" encoding="UTF-8" includeCondition="${language.equals('java')}">
       <directory>src/main/java</directory>
       <includes>
         <include>**/*.java</include>
       </includes>
     </fileSet>
-    <fileSet filtered="true" packaged="true" encoding="UTF-8">
+    <fileSet filtered="true" packaged="true" encoding="UTF-8" includeCondition="${language.equals('kotlin')}">
+      <directory>src/main/kotlin</directory>
+      <includes>
+        <include>**/*.kt</include>
+      </includes>
+    </fileSet>
+    <fileSet filtered="true" packaged="true" encoding="UTF-8" includeCondition="${language.equals('java')}">
       <directory>src/test/java</directory>
       <includes>
         <include>**/*.java</include>
+      </includes>
+    </fileSet>
+    <fileSet filtered="true" packaged="true" encoding="UTF-8" includeCondition="${language.equals('kotlin')}">
+      <directory>src/test/kotlin</directory>
+      <includes>
+        <include>**/*.kt</include>
       </includes>
     </fileSet>
     <fileSet encoding="UTF-8" includeCondition="${flavor.equals('webforj')}">

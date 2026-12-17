@@ -4,9 +4,10 @@ const { execSync } = require('child_process');
 const fs = require('fs');
 
 // Configuration
-const ARCHETYPE_VERSION = '26.03-SNAPSHOT';
+const ARCHETYPE_VERSION = '26.10-SNAPSHOT';
 const GROUP_ID = 'org.example';
 const VERSION = '1.0-SNAPSHOT';
+const LANGUAGES = ['java', 'kotlin'];
 
 // Define all archetypes and their flavors
 const archetypes = [
@@ -48,14 +49,17 @@ let failureCount = 0;
 
 // Generate projects
 archetypes.forEach(archetype => {
-  archetype.flavors.forEach(flavor => {
-    const projectName = `${archetype.artifactId.replace('webforj-archetype-', '')}-${flavor.replace('webforj-', '')}`;
+  archetype.flavors.forEach(flavor => LANGUAGES.forEach(language => {
+    // Java projects keep the plain name, the screenshots script looks them up by it
+    const languageSuffix = language === 'java' ? '' : `-${language}`;
+    const projectName = `${archetype.artifactId.replace('webforj-archetype-', '')}-${flavor.replace('webforj-', '')}${languageSuffix}`;
     const flavorNames = { 'webforj-spring': 'Spring', 'webforj-bbj': 'BBj' };
     const appName = `${archetype.name} ${flavorNames[flavor] || ''}`.trim();
 
     console.log(`\n📦 Generating: ${projectName}`);
     console.log(`   Archetype: ${archetype.artifactId}`);
     console.log(`   Flavor: ${flavor}`);
+    console.log(`   Language: ${language}`);
 
     const command = `mvn -B archetype:generate \
       -DarchetypeGroupId=com.webforj \
@@ -65,7 +69,8 @@ archetypes.forEach(archetype => {
       -DartifactId=${projectName} \
       -Dversion=${VERSION} \
       -DappName="${appName}" \
-      -Dflavor=${flavor}`.replace(/\s+/g, ' ');
+      -Dflavor=${flavor} \
+      -Dlanguage=${language}`.replace(/\s+/g, ' ');
 
     try {
       // Remove existing project directory if it exists
@@ -100,7 +105,7 @@ archetypes.forEach(archetype => {
       console.error(`   Error: ${error.message}`);
       failureCount++;
     }
-  });
+  }));
 });
 
 // Summary report

@@ -2,9 +2,9 @@
 ${symbol_pound} ${appName}
 
 #if( ${flavor} == "webforj-spring" )
-A webforJ application powered by Spring Boot. This project combines the power of webforJ framework with Spring Boot's comprehensive ecosystem for building enterprise applications.
+A webforJ application#if( ${language} == "kotlin" ) written in Kotlin and#end powered by Spring Boot. This project combines the power of webforJ framework with Spring Boot's comprehensive ecosystem for building enterprise applications.
 #else
-A minimal and ready-to-use starting point for building webforJ applications. This archetype includes the essential setup to help you launch your project quickly and focus on your app logic.
+A minimal and ready-to-use starting point for building webforJ applications#if( ${language} == "kotlin" ) in Kotlin#end. This archetype includes the essential setup to help you launch your project quickly and focus on your app logic.
 #end
 
 ${symbol_pound}${symbol_pound} Prerequisites
@@ -183,6 +183,9 @@ Explore the webforJ ecosystem through our documentation and examples:
 
 - [Full Documentation](https://docs.webforj.com)
 - [Component Overview](https://docs.webforj.com/docs/components/overview)
+#if( ${language} == "kotlin" )
+- [Kotlin DSL](https://docs.webforj.com/docs/integrations/kotlin-dsl/overview)
+#end
 - [Quick Tutorial](https://docs.webforj.com/docs/introduction/tutorial/overview)
 - [Advanced Topics](https://docs.webforj.com/docs/advanced/overview)
 #if( ${flavor} == "webforj-spring" )
