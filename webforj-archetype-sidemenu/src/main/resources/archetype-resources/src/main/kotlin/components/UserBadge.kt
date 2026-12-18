@@ -7,9 +7,12 @@ import com.webforj.component.Composite
 import com.webforj.component.layout.flexlayout.FlexAlignment
 import com.webforj.component.layout.flexlayout.FlexDirection
 import com.webforj.component.layout.flexlayout.FlexLayout
+import com.webforj.concern.HasComponents
+import com.webforj.kotlin.dsl.WebforjDsl
 import com.webforj.kotlin.dsl.component.avatar.avatar
 import com.webforj.kotlin.dsl.component.html.elements.span
 import com.webforj.kotlin.dsl.component.layout.flexlayout.flexLayout
+import com.webforj.kotlin.dsl.init
 import com.webforj.kotlin.extension.em
 import com.webforj.kotlin.extension.set
 import com.webforj.kotlin.extension.styles
@@ -48,3 +51,16 @@ class UserBadge(name: String, role: String) : Composite<FlexLayout>() {
     }
   }
 }
+
+/**
+ * Adds a [UserBadge] with the name, the role and the avatar of a user to this container.
+ *
+ * ```
+ * userBadge("John Doe", "Admin") {}
+ * ```
+ */
+fun @WebforjDsl HasComponents.userBadge(
+  name: String,
+  role: String,
+  block: @WebforjDsl UserBadge.() -> Unit = {},
+): UserBadge = init(UserBadge(name, role), block)

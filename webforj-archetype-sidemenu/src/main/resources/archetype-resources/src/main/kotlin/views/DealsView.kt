@@ -3,7 +3,7 @@
 #set( $symbol_escape = '\' )
 package ${package}.views
 
-import ${package}.components.Explore
+import ${package}.components.explore
 
 import com.webforj.component.Composite
 import com.webforj.component.layout.flexlayout.FlexAlignment
@@ -21,7 +21,7 @@ class DealsView : Composite<FlexLayout>() {
     self.apply {
       height = 100.percent
       alignment = FlexAlignment.CENTER
-      add(Explore("No deals in your pipeline", "briefcase", "New deal"))
+      explore("No deals in your pipeline", "briefcase", "New deal") {}
     }
   }
 }

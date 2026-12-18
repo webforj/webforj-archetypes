@@ -3,7 +3,7 @@
 #set( $symbol_escape = '\' )
 package ${package}.views
 
-import ${package}.components.Explore
+import ${package}.components.explore
 
 import com.webforj.component.Composite
 import com.webforj.component.layout.flexlayout.FlexAlignment
@@ -21,7 +21,7 @@ class ReportsView : Composite<FlexLayout>() {
     self.apply {
       height = 100.percent
       alignment = FlexAlignment.CENTER
-      add(Explore("No reports yet", "chart-bar", "Build report"))
+      explore("No reports yet", "chart-bar", "Build report") {}
     }
   }
 }

@@ -47,7 +47,18 @@ ${symbol_pound}${symbol_pound} Kotlin DSL
 
 - Prefer the DSL builders (`h1 { }`, `flexLayout { }`, slot builders like `headerSlot { }`) over creating components and calling `add(...)`.
 - Prefer property syntax (`spacing = "0"`, `styles["margin"] = "0"`) over `setX(...)` calls.
+- Write every CSS value that is a single number with a unit through the unit extensions: `6.rem`, `50.percent`, `0.75.em`, `300.px`, never `"6rem"` or `"50%"`. Only values made of several parts (`"1em auto"`, `"1px 100%"`), values without a unit (`"0"`), and `var(--dwc-*)` tokens stay strings.
 - Extension helpers such as `100.percent` and `prefixSlot { }` come from `com.webforj.kotlin.extension` — import them rather than reimplementing.
+- Give every custom component a DSL builder in the same file, below the class: an extension on `HasComponents` that creates the component and passes it to `init`, with an optional block as its last parameter.
+
+  ```kotlin
+  fun @WebforjDsl HasComponents.explore(
+    message: String,
+    block: @WebforjDsl Explore.() -> Unit = {},
+  ): Explore = init(Explore(message), block)
+  ```
+
+- Add custom components through their builder and always write the braces, even when the block is empty: `explore("No items yet") {}`, never `add(Explore("No items yet"))` or `explore("No items yet")`. The braces mark the call as a component, not a plain function call.
 - Declare the app as a `class`, not an `object`. webforJ creates one instance for each session.
 
 #end

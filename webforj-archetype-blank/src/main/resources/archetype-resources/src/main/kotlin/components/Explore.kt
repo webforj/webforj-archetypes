@@ -11,15 +11,19 @@ import com.webforj.component.layout.flexlayout.FlexAlignment
 import com.webforj.component.layout.flexlayout.FlexDirection
 import com.webforj.component.layout.flexlayout.FlexJustifyContent
 import com.webforj.component.layout.flexlayout.FlexLayout
+import com.webforj.concern.HasComponents
+import com.webforj.kotlin.dsl.WebforjDsl
 import com.webforj.kotlin.dsl.component.button.button
 import com.webforj.kotlin.dsl.component.html.elements.h3
 import com.webforj.kotlin.dsl.component.icons.tablerIcon
 import com.webforj.kotlin.dsl.component.layout.flexlayout.flexLayout
+import com.webforj.kotlin.dsl.init
 import com.webforj.kotlin.extension.classNames
 import com.webforj.kotlin.extension.em
 import com.webforj.kotlin.extension.percent
 import com.webforj.kotlin.extension.plusAssign
 import com.webforj.kotlin.extension.px
+import com.webforj.kotlin.extension.rem
 import com.webforj.kotlin.extension.set
 import com.webforj.kotlin.extension.styles
 import com.webforj.kotlin.extension.suffixSlot
@@ -44,14 +48,14 @@ class Explore : Composite<FlexLayout>() {
       flexLayout {
         alignment = FlexAlignment.CENTER
         justifyContent = FlexJustifyContent.CENTER
-        styles["width"] = "6rem"
-        styles["height"] = "6rem"
-        styles["border-radius"] = "50%"
+        styles["width"] = 6.rem
+        styles["height"] = 6.rem
+        styles["border-radius"] = 50.percent
         styles["background"] = "var(--dwc-color-primary-alt)"
         styles["color"] = "var(--dwc-color-on-primary-text-alt)"
 
         tablerIcon("sparkles") {
-          styles["font-size"] = "3rem"
+          styles["font-size"] = 3.rem
         }
       }
 
@@ -64,3 +68,14 @@ class Explore : Composite<FlexLayout>() {
     }
   }
 }
+
+/**
+ * Adds an [Explore] with a link to the component overview to this container.
+ *
+ * ```
+ * explore {}
+ * ```
+ */
+fun @WebforjDsl HasComponents.explore(
+  block: @WebforjDsl Explore.() -> Unit = {},
+): Explore = init(Explore(), block)

@@ -3,9 +3,9 @@
 #set( $symbol_escape = '\' )
 package ${package}.views
 
-import ${package}.components.DrawerHeader
-import ${package}.components.ThemeToggle
-import ${package}.components.UserBadge
+import ${package}.components.drawerHeader
+import ${package}.components.themeToggle
+import ${package}.components.userBadge
 
 import com.webforj.component.Composite
 import com.webforj.component.Theme
@@ -47,7 +47,7 @@ class MainLayout : Composite<AppLayout>() {
       isDrawerFooterVisible = true
 
       drawerTitleSlot {
-        add(DrawerHeader())
+        drawerHeader {}
       }
 
       headerSlot {
@@ -61,8 +61,8 @@ class MainLayout : Composite<AppLayout>() {
           endSlot {
             buildToolbarButton("search", "Search")
             buildToolbarButton("bell", "Notifications")
-            add(ThemeToggle())
-            add(UserBadge("John Doe", "Admin"))
+            themeToggle {}
+            userBadge("John Doe", "Admin") {}
           }
         }
       }
