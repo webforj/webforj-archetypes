@@ -54,20 +54,3 @@ Kotlin projects need Java 21 or newer and no separate Kotlin installation.
 | **webforj-archetype-hello-world** | A webforJ "Hello World" starter. |
 | **webforj-archetype-blank** | A blank starter project for webforJ applications. |
 
-## Language Parity
-
-Every archetype looks and behaves the same in each language. When you change a view, a component, or a test in one language, make the same change in the others. The parity check generates each archetype in every language, runs the applications, and compares the rendered pages, the screenshots in light and dark mode, the routes, and the interactions with the Java version.
-
-Install the archetypes after a change, then run the check:
-
-```shell
-mvn install -DskipTests -Darchetype.test.skip=true
-npm ci && npx playwright install chromium
-npm run parity                          # webforj-spring and webforj
-npm run parity -- --archetype tabs      # one archetype
-npm run parity:bbj                      # webforj-bbj, needs BBjServices and BBjShip on this machine
-```
-
-The `webforj` flavor runs on port 8080, which has to be free. The check covers `webforj-spring` and `webforj` on every pull request, `webforj-bbj` only runs locally.
-
-Failures name the page, the element, and the values in both languages. `npx playwright show-report .generated-parity/report` opens the report with the screenshots side by side. A message that an app did not load correctly means that it couldn't be compared, not that the languages differ.
