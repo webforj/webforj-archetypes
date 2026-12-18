@@ -6,6 +6,8 @@
   "type": "module",
   "scripts": {
     "generate": "node scripts/generate.cjs",
+    "parity": "node parity/run.mjs",
+    "parity:bbj": "node parity/run.mjs --flavor webforj-bbj",
     "screenshots": "node scripts/webforj-archetype-screenshots.mjs",
     "screenshots:all": "npm run screenshots -- sidemenu && npm run screenshots -- tabs && npm run screenshots -- blank && npm run screenshots -- hello-world"
   },

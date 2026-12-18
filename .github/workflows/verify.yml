@@ -1,0 +1,93 @@
+name: Verify
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    types: [opened, synchronize, reopened]
+  schedule:
+    # The archetypes use the webforJ snapshot of the day, which changes without a commit here
+    - cron: "23 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  integration:
+    name: Integration tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          java-version: "21"
+          distribution: "temurin"
+          cache: "maven"
+
+      - name: Build the archetypes and test every generated project
+        run: mvn -B -ntp -U verify | tee verify.log
+        shell: bash
+
+      - name: Ensure every generated project ran its tests
+        run: |
+          projects=$(find webforj-archetype-*/src/test/resources/projects -path '*flavor-*' -name goal.txt | wc -l)
+          tested=$(grep -cE 'Tests run: [1-9][0-9]*, .* -- in it\.pkg\.' verify.log || true)
+          echo "$tested of $projects generated projects ran tests"
+          if [ "$tested" -lt "$projects" ]; then
+            echo "::error::Only $tested of $projects generated projects ran tests"
+            exit 1
+          fi
+
+  parity:
+    name: Language parity (${{ matrix.archetype }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        archetype: [hello-world, blank, tabs, sidemenu]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          java-version: "21"
+          distribution: "temurin"
+          cache: "maven"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install the archetypes
+        run: mvn -B -ntp -U install -DskipTests -Darchetype.test.skip=true
+
+      - name: Install the browser
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      # BBj needs a licensed BBjServices, run `npm run parity:bbj` on a machine that has one
+      - name: Compare the languages
+        run: npm run parity -- --archetype ${{ matrix.archetype }}
+
+      - name: Upload the report
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: parity-${{ matrix.archetype }}
+          path: |
+            .generated-parity/report
+            .generated-parity/captures
+            .generated-parity/projects/*/target/parity-server.log
+          if-no-files-found: ignore
+          retention-days: 14
