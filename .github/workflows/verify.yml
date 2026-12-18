@@ -6,9 +6,10 @@ on:
       - main
   pull_request:
     types: [opened, synchronize, reopened]
-  schedule:
-    # The archetypes use the webforJ snapshot of the day, which changes without a commit here
-    - cron: "23 3 * * *"
+  # Sent by the webforJ Publish workflow. The archetypes build against the webforJ snapshot, which
+  # changes without a commit here.
+  repository_dispatch:
+    types: [webforj-published]
   workflow_dispatch:
 
 permissions:
